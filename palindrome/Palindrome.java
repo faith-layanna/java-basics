@@ -1,4 +1,5 @@
 package java_basics.palindrome;
+import java.util.Scanner;
 public class Palindrome {
     public static boolean isPalindrome(String s) {
         int n = s.length();
@@ -10,14 +11,17 @@ public class Palindrome {
     }
 
     public static void main(String[] args) {
-        String s = "level";
-        String m = "java";
-        String n = "nathan";
-        String t = "nattan";
 
-        System.out.println(s + ": " + isPalindrome(s));
-        System.out.println(m + ": " + isPalindrome(m));
-        System.out.println(n + ": " + isPalindrome(n));
-        System.out.println(t + ": " + isPalindrome(t));
+        Scanner scan = new Scanner(System.in);
+        int t;
+        System.out.print("Enter number of test case: ");
+        t = scan.nextInt();
+        while (t != 0) {
+            System.out.print("Enter a string: ");
+            String s = scan.next();
+            System.out.println(s + ": " + isPalindrome(s));
+            t--;
+        }
+        scan.close();
     }
 }
